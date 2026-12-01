@@ -4,8 +4,8 @@ Converts a grayscale image from double float pixel values (0 to 1) to 8-bit unsi
 C handles input, memory, and output. The conversion is done in x86-64 assembly using scalar SIMD registers and instructions.
 
 ## Group Members
-- [Member 1 full name]
-- [Member 2 full name]
+- Bulabos, Lanz Jenvic F.
+- Hutchison, Walt Derek
 
 ## How to Build and Run
 Requirements: NASM and GCC (64-bit)
