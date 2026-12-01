@@ -5,7 +5,7 @@ C handles input, memory, and output. The conversion is done in x86-64 assembly u
 
 ## Group Members
 - Bulabos, Lanz Jenvic F.
-- Hutchison, Walt Derek
+- Hutchison, Walt Derek A.
 
 ## How to Build and Run
 Requirements: NASM and GCC (64-bit)
