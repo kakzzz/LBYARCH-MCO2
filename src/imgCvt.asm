@@ -27,7 +27,7 @@ imgCvtGrayDoubleToInt:
 convert_loop:
     ; Check if all pixels are done
     cmp r10d, eax
-    jge done
+    jge end_loop
 
     ; Load one double-precision pixel
     movsd xmm0, [r8 + r10*8]
