@@ -33,6 +33,13 @@ The average execution time of the assembly function was calculated from 30 runs 
 ## Program Output with Correctness Check
 ![Program output](screenshots/output.png)
 
+## Note on the example output:
+Our program cuts off the decimal part (truncation).
+For the spec's example, this gives 63 instead of 64 (0.25 x 255 = 63.75) and 165
+instead of 166 (0.65 x 255 = 165.75). The spec's example does not follow a single
+rule: it rounds 63.75 up to 64 but turns 114.75 into 114. No single method matches
+all 12 values, so we chose truncation and used it in both the assembly and the C check.
+
 ## Video Demo (5 to 10 mins)
 [Link to video here]
 
