@@ -46,11 +46,11 @@ static void printImage(int height, int width, unsigned char* img) {
 }
 
 // C version of the conversion, used only to check the asm output.
-// rint() rounds to the nearest integer (ties go to even), same as the asm.
+// Casting to unsigned char truncates the decimal portion.
 static void cReference(int height, int width, double* input, unsigned char* output) {
     int total = height * width;
     for (int i = 0; i < total; i++) {
-        output[i] = (unsigned char)rint(input[i] * 255.0);
+        output[i] = (unsigned char)(input[i] * 255.0);
     }
 }
 
