@@ -41,6 +41,6 @@ rule: it rounds 63.75 up to 64 but turns 114.75 into 114. No single method match
 all 12 values, so we chose truncation and used it in both the assembly and the C check.
 
 ## Video Demo (5 to 10 mins)
-[Link to video here]
+https://youtu.be/X5wup0Mc-Z0
 
-Shows the source code, compilation, and execution of the C and x86-64 program.
+
