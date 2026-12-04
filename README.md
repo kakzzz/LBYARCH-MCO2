@@ -11,8 +11,9 @@ C handles input, memory, and output. The conversion is done in x86-64 assembly u
 Requirements: NASM and GCC (64-bit)
 
 ```
-build.bat
+.\build.bat
 ```
+(In Command Prompt, just `build.bat` works.)
 
 ## Execution Time and Performance Analysis
 Average execution time of the assembly function over 30 runs:
@@ -24,7 +25,7 @@ Average execution time of the assembly function over 30 runs:
 | 1000 x 1000 | 0.736640 ms |
 
 **Analysis:**
-The benchmark results show that execution time increases as the input image size increase. The 10×10 image has the shortest execution time because it only processes 100 pixels, while the 100×100 and 1000×1000 images require processing 10,000 and 1,000,000 pixels, respectively.
+The benchmark results show that execution time increases as the input image size increases. The 10×10 image has the shortest execution time because it only processes 100 pixels, while the 100×100 and 1000×1000 images require processing 10,000 and 1,000,000 pixels, respectively.
 
 The assembly implementation processes each pixel using scalar SIMD instructions. Each pixel gets multiplied by 255.0, converted from double-precision floating point to an integer, and stored as an 8-bit unsigned integer. Since every pixel must go through this process, larger images take more loop iterations and memory accesses, resulting in longer execution times.
 
