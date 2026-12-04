@@ -3,35 +3,21 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 #include <time.h>
-
-#ifdef _WIN32
 #include <windows.h>
-#define ASM_ABI
-#else
-#include <time.h>
-#define ASM_ABI __attribute__((ms_abi))   // only used when testing on Linux
-#endif
 
 #define RUNS 30
 
 // Implemented in imgCvt.asm
-extern void ASM_ABI imgCvtGrayDoubleToInt(int height, int width, double* input, unsigned char* output);
+extern void imgCvtGrayDoubleToInt(int height, int width, double* input, unsigned char* output);
 
 // ---------- Timer (returns time in milliseconds) ----------
 static double now_ms(void) {
-#ifdef _WIN32
     static LARGE_INTEGER freq;
     LARGE_INTEGER t;
     if (freq.QuadPart == 0) QueryPerformanceFrequency(&freq);
     QueryPerformanceCounter(&t);
     return (double)t.QuadPart * 1000.0 / (double)freq.QuadPart;
-#else
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6;
-#endif
 }
 
 // ---------- Helpers ----------
